@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>The Heart Guardian Challenge</title>
+  <!-- Google Fonts: Inter & Montserrat for premium modern typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300..900;1,300..900&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Background ECG animation grid -->
+  <div class="ecg-bg-overlay">
+    <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(239, 68, 68, 0.04)" stroke-width="1"/>
+        </pattern>
+        <pattern id="subgrid" width="8" height="8" patternUnits="userSpaceOnUse">
+          <path d="M 8 0 L 0 0 0 8" fill="none" stroke="rgba(239, 68, 68, 0.02)" stroke-width="0.5"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#subgrid)" />
+      <rect width="100%" height="100%" fill="url(#grid)" />
+    </svg>
+  </div>
+
+  <div class="game-wrapper">
+    <!-- SOUND CONTROL -->
+    <button id="sound-toggle-btn" class="sound-toggle-btn" aria-label="Toggle Sound">
+      <svg class="sound-icon sound-on" viewBox="0 0 24 24" width="24" height="24">
+        <path fill="currentColor" d="M14,3.23V5.29C16.89,6.15 19,8.83 19,12C19,15.17 16.89,17.85 14,18.71V20.77C18.03,19.86 21,16.28 21,12C21,7.72 18.03,4.14 14,3.23M16.5,12C16.5,10.23 15.5,8.71 14,7.97V16C15.5,15.29 16.5,13.77 16.5,12M3,9V15H7L12,20V4L7,9H3Z" />
+      </svg>
+      <svg class="sound-icon sound-off hidden" viewBox="0 0 24 24" width="24" height="24">
+        <path fill="currentColor" d="M12,4L9.91,6.09L12,8.18M4.27,3L3,4.27L7.73,9H3V15H7L12,20V13.27L16.25,17.53C15.58,18.04 14.83,18.43 14,18.7V20.76C15.38,20.45 16.63,19.79 17.67,18.95L20.73,22L22,20.73L4.27,3M19,12C19,12.78 18.87,13.5 18.66,14.21L20.19,15.74C20.71,14.6 21,13.33 21,12C21,7.72 18.03,4.14 14,3.23V5.29C16.89,6.15 19,8.83 19,12M16.5,12C16.5,11.24 16.21,10.55 15.76,10.02L17.29,11.55C17.41,12 17.5,12.5 17.5,13C17.5,14.54 16.6,15.86 15.3,16.5L16.4,17.6C18.1,16.6 19.3,14.8 19.3,12.75M14,7.97V10.18L15.45,11.63C15.48,11.75 15.5,11.87 15.5,12C15.5,12.92 15.03,13.73 14.3,14.18V16.42C15.9,15.82 17,14.24 17,12.42C17,10.6 15.9,9.02 14.3,8.42" />
+      </svg>
+    </button>
+
+    <!-- SCREEN 1: GAME START -->
+    <section id="screen-start" class="game-screen active">
+      <div class="start-container glass-panel">
+        <div class="logo-area animate-fade-in">
+          <span class="badge-tag">THE</span>
+          <h1 class="main-title">HEART GUARDIAN</h1>
+          <h2 class="sub-title">CHALLENGE</h2>
+          <div class="pulse-line">
+            <svg viewBox="0 0 300 40" width="280" height="30" class="ecg-line">
+              <path d="M 0 20 L 80 20 L 90 10 L 100 30 L 110 5 L 120 35 L 130 20 L 300 20" fill="none" stroke="#ef4444" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="intro-description">
+          <p class="highlight-text">Every beat counts. Every decision protects.</p>
+          <p>Protect the heart. Eliminate the risks.<br><strong>Be the Heart Guardian!</strong></p>
+        </div>
+
+        <div class="heart-visual-wrapper animate-pulse">
+          <svg class="glowing-heart-svg" viewBox="0 0 100 100" width="120" height="120">
+            <defs>
+              <radialGradient id="heart-glow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ff2e63" stop-opacity="0.8"/>
+                <stop offset="100%" stop-color="#0f0e17" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="heart-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ff4b5c"/>
+                <stop offset="50%" stop-color="#ff2e63"/>
+                <stop offset="100%" stop-color="#8c002c"/>
+              </linearGradient>
+              <linearGradient id="heart-gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffe67e"/>
+                <stop offset="50%" stop-color="#d4af37"/>
+                <stop offset="100%" stop-color="#8a6d1c"/>
+              </linearGradient>
+            </defs>
+            <circle cx="50" cy="50" r="45" fill="url(#heart-glow)"/>
+            <path d="M12,36 C12,18 36,12 50,32 C64,12 88,18 88,36 C88,58 52,82 50,84 C48,82 12,58 12,36 Z" fill="url(#heart-grad)"/>
+            <path d="M 30 40 L 42 40 L 46 32 L 50 48 L 54 20 L 58 54 L 62 40 L 74 40" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <!-- DOCTOR DETAILS FORM -->
+        <div class="form-container">
+          <div class="input-group">
+            <label for="doctor-name">Doctor's Name</label>
+            <input type="text" id="doctor-name" placeholder="Dr. Ankit Sharma" required>
+          </div>
+          <button id="start-game-btn" class="action-btn glow-btn">
+            <span>START CHALLENGE</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- SPONSOR LOGOS -->
+        <div class="brand-footer-logos">
+          <div class="brand-item">
+            <span class="brand-name numlo-brand">Numlo<sup>®</sup></span>
+            <span class="brand-desc">Precision in BP Control</span>
+          </div>
+          <div class="divider"></div>
+          <div class="brand-item">
+            <span class="brand-name consivas-brand">Consivas<sup>®</sup></span>
+            <span class="brand-desc">Comprehensive Dyslipidemia Care</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: GAMEPLAY (PHASE 1) -->
+    <section id="screen-gameplay" class="game-screen">
+      <div class="game-header">
+        <div class="game-title-header">
+          <span class="badge-mini">CHALLENGE</span>
+          <h3>HEART GUARDIAN</h3>
+        </div>
+
+        <!-- Circular Timer -->
+        <div class="timer-container">
+          <svg class="timer-ring" width="80" height="80">
+            <circle class="timer-ring-bg" cx="40" cy="40" r="32"/>
+            <circle class="timer-ring-progress" cx="40" cy="40" r="32"/>
+          </svg>
+          <div class="timer-text">
+            <span id="timer-number">60</span>
+            <span class="timer-unit">SEC</span>
+          </div>
+        </div>
+
+        <div class="score-container glass-panel">
+          <span class="score-label">SCORE</span>
+          <span id="score-number">00</span>
+        </div>
+      </div>
+
+      <!-- MAIN GAMEPLAY AREA -->
+      <div class="game-play-area">
+        <canvas id="particle-canvas" class="particle-canvas"></canvas>
+
+        <!-- Dynamic alert display for active shields -->
+        <div id="shield-alert-overlay" class="shield-alert-overlay hidden">
+          <div class="shield-alert-card glass-panel">
+            <div id="alert-icon-container"></div>
+            <div class="alert-info">
+              <h4 id="alert-title">SHIELD ACTIVATED!</h4>
+              <p id="alert-text">Protecting the heart.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Heart Target Center -->
+        <div id="game-heart-container" class="game-heart-container">
+          <div class="heart-glow-ring"></div>
+          
+          <!-- Numlo Shield Ring (Blue) -->
+          <div id="numlo-shield-ring" class="shield-ring numlo-shield hidden">
+            <svg viewBox="0 0 100 100">
+              <polygon points="50,10 85,25 80,65 50,90 20,65 15,25" fill="none" stroke="#22d3ee" stroke-width="4" stroke-dasharray="6 3"/>
+            </svg>
+          </div>
+          <!-- Consivas Shield Ring (Red) -->
+          <div id="consivas-shield-ring" class="shield-ring consivas-shield hidden">
+            <svg viewBox="0 0 100 100">
+              <polygon points="50,10 85,25 80,65 50,90 20,65 15,25" fill="none" stroke="#ef4444" stroke-width="4" stroke-dasharray="6 3"/>
+            </svg>
+          </div>
+
+          <svg id="game-heart-svg" class="heart-pulse-active" viewBox="0 0 100 100">
+            <path d="M12,36 C12,18 36,12 50,32 C64,12 88,18 88,36 C88,58 52,82 50,84 C48,82 12,58 12,36 Z" fill="url(#heart-grad)"/>
+            <path id="heart-ecg-path" d="M 25 40 L 39 40 L 43 32 L 47 48 L 51 22 L 55 54 L 59 40 L 75 40" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+
+          <!-- Current active shield representation on top of the heart -->
+          <div id="heart-shield-badge" class="heart-shield-badge hidden">
+            <svg id="shield-badge-svg" viewBox="0 0 24 24" width="30" height="30">
+              <path fill="currentColor" d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4Z"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Floating Risk Bubbles Spawner (JS generated, targets are positioned here) -->
+        <div id="risks-layer" class="risks-layer"></div>
+      </div>
+
+      <div class="gameplay-instructions glass-panel">
+        <p>Risks are coming! Tap them before they reach the heart!</p>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: BONUS ROUND (PHASE 2) -->
+    <section id="screen-bonus" class="game-screen">
+      <div class="bonus-layout-container">
+        <div class="bonus-header animate-pulse">
+          <span class="bonus-badge">BONUS ROUND</span>
+          <h2>A high-risk patient needs complete protection!</h2>
+        </div>
+
+        <div class="bonus-playfield">
+          <!-- Left Draggable: Numlo -->
+          <div class="draggable-wrapper left-drag">
+            <div id="drag-numlo" class="draggable-shield numlo-drag-item" draggable="true">
+              <div class="shield-inner">
+                <svg viewBox="0 0 60 70" width="60" height="70">
+                  <path d="M30,5 L52,15 L48,48 L30,65 L12,48 L8,15 Z" fill="#1e293b" stroke="#06b6d4" stroke-width="3"/>
+                  <text x="30" y="38" font-size="10" font-weight="800" text-anchor="middle" fill="#06b6d4" font-family="'Outfit', sans-serif">Numlo</text>
+                </svg>
+              </div>
+              <span class="drag-label">DRAG TO BP ZONE</span>
+            </div>
+          </div>
+
+          <!-- Central Silhouette Area -->
+          <div class="silhouette-container">
+            <!-- Glowing Neon Human Outline SVG -->
+            <svg class="human-silhouette" viewBox="0 0 200 400" width="220" height="400">
+              <defs>
+                <filter id="neon-glow-cyan">
+                  <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                  <feMerge>
+                    <feMergeNode in="coloredBlur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+                <filter id="neon-glow-red">
+                  <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                  <feMerge>
+                    <feMergeNode in="coloredBlur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+              </defs>
+              
+              <!-- Human Body Path outline -->
+              <path d="M100,20 C85,20 80,45 80,55 C70,60 65,70 60,85 C55,100 50,150 48,180 C46,200 55,200 60,195 C62,185 64,150 64,140 C64,170 65,220 62,260 C60,285 55,330 55,380 L70,380 L75,300 L95,300 L95,380 L110,380 L110,300 L130,300 L135,380 L150,380 L150,330 L142,260 C139,220 140,170 140,140 C140,150 142,185 144,195 C149,200 158,200 156,180 C154,150 149,100 144,85 C139,70 134,60 124,55 C124,45 119,20 100,20 Z" fill="none" stroke="rgba(255, 255, 255, 0.2)" stroke-width="2"/>
+              
+              <!-- Vascular lines inside -->
+              <path d="M100,55 L100,140 M100,120 L75,160 M100,120 L125,160 M100,140 L85,250 M100,140 L115,250" fill="none" stroke="rgba(239, 68, 68, 0.15)" stroke-width="1.5" stroke-dasharray="4 2"/>
+            </svg>
+
+            <!-- Drop Zone 1: BP Zone (Hypertension/Diabetes) -->
+            <div id="drop-bp" class="drop-zone bp-zone" data-target="numlo">
+              <div class="zone-glow cyan-glow"></div>
+              <div class="zone-label-box">
+                <span class="label-heading">HYPERTENSION</span>
+                <span class="label-sub">BP ZONE</span>
+              </div>
+            </div>
+
+            <!-- Drop Zone 2: Lipid Zone (Dyslipidemia/TG/LDL) -->
+            <div id="drop-lipid" class="drop-zone lipid-zone" data-target="consivas">
+              <div class="zone-glow red-glow"></div>
+              <div class="zone-label-box">
+                <span class="label-heading">DYSLIPIDEMIA</span>
+                <span class="label-sub">LIPID ZONE</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Draggable: Consivas -->
+          <div class="draggable-wrapper right-drag">
+            <div id="drag-consivas" class="draggable-shield consivas-drag-item" draggable="true">
+              <div class="shield-inner">
+                <svg viewBox="0 0 60 70" width="60" height="70">
+                  <path d="M30,5 L52,15 L48,48 L30,65 L12,48 L8,15 Z" fill="#1e293b" stroke="#ef4444" stroke-width="3"/>
+                  <text x="30" y="38" font-size="9" font-weight="800" text-anchor="middle" fill="#ef4444" font-family="'Outfit', sans-serif">Consivas</text>
+                </svg>
+              </div>
+              <span class="drag-label">DRAG TO LIPID ZONE</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bonus-instructions glass-panel">
+          <p>Drag <strong>NUMLO</strong> to BP zone and <strong>CONSIVAS</strong> to Lipid zone to complete the protection!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: RESULTS / CERTIFICATE -->
+    <section id="screen-results" class="game-screen">
+      <div class="results-layout-container">
+        <div class="results-header animate-fade-in">
+          <span class="results-badge-tag">CONGRATULATIONS</span>
+          <h2>YOU ARE A TRUE HEART PROTECTOR!</h2>
+        </div>
+
+        <!-- Certificate Card wrapper (styled via CSS, with Canvas support for downloading) -->
+        <div class="certificate-card-wrapper glass-panel">
+          <!-- Custom certificate card structure -->
+          <div class="certificate-inner" id="certificate-print-area">
+            <!-- Decorative Gold border -->
+            <div class="cert-border"></div>
+            
+            <div class="cert-header">
+              <span class="cert-mini">HEART PROTECTOR CHALLENGE</span>
+              <div class="cert-shield-badge">
+                <!-- Red Heart Shield Badge SVG -->
+                <svg viewBox="0 0 80 80" width="80" height="80">
+                  <path d="M40,5 L68,18 L62,56 L40,75 L18,56 L12,18 Z" fill="#8c002c" stroke="#d4af37" stroke-width="3"/>
+                  <path d="M22,32 C22,18 40,14 40,28 C40,14 58,18 58,32 C58,48 41,64 40,65 C39,64 22,48 22,32 Z" fill="#ff4b5c"/>
+                  <path d="M 30 35 L 36 35 L 38 28 L 40 42 L 42 20 L 44 48 L 46 35 L 50 35" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h3>HEART PROTECTOR AWARD</h3>
+              <div class="cert-stars">
+                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+              </div>
+            </div>
+
+            <div class="cert-body">
+              <span class="cert-presented">This badge is proudly awarded to</span>
+              <h4 id="cert-doctor-name" class="doctor-cert-name">Dr. Ankit Sharma</h4>
+              <p class="cert-wishes">HAPPY DOCTOR'S DAY!</p>
+              <p class="cert-thankyou">Thank you for protecting countless hearts every day.</p>
+            </div>
+
+            <div class="cert-footer">
+              <div class="cert-brands">
+                <span class="cert-brand-logo numlo-text">Numlo<sup>®</sup></span>
+                <span class="cert-brand-logo consivas-text">Consivas<sup>®</sup></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="result-actions">
+          <button id="download-cert-btn" class="action-btn glow-btn secondary-btn">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+            </svg>
+            <span>DOWNLOAD BADGE</span>
+          </button>
+          
+          <button id="replay-btn" class="action-btn glow-btn tertiary-btn">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+            </svg>
+            <span>PLAY AGAIN</span>
+          </button>
+        </div>
+
+        <!-- FOOTER BRAND MESSAGES -->
+        <div class="victory-sponsor-footer">
+          <p class="appreciation-text">THANK YOU DOCTOR FOR PROTECTING MILLIONS OF HEARTS. TODAY AND EVERY DAY.</p>
+          <div class="brand-footer-logos small-logos">
+            <div class="brand-item">
+              <span class="brand-name numlo-brand">Numlo<sup>®</sup></span>
+              <span class="brand-desc">Precision in BP Control</span>
+            </div>
+            <div class="divider"></div>
+            <div class="brand-item">
+              <span class="brand-name consivas-brand">Consivas<sup>®</sup></span>
+              <span class="brand-desc">Comprehensive Dyslipidemia Care</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Main Game Engine Logic -->
+  <script src="game.js"></script>
+</body>
+</html>
